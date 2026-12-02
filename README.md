@@ -1,3 +1,14 @@
+# Echoes Divide Discord bots
+
+This repo holds two bots:
+
+- **`npc_token_bot.py` (the one running live, in Docker):** NPC token tracking with a leaderboard
+  (`!tokens add/remove/set/clear/log`) and Teamup calendar event posts. Copy `.env.example` to `.env`, fill in
+  `DISCORD_BOT_TOKEN` and `TEAMUP_API_KEY`, then `docker build -t echos-bot . && docker run -d --name echos-bot
+  -v echos-data:/persistance echos-bot`. Token data lives in `/persistance/` inside the container, so keep that
+  folder on a volume. `.env` and `persistance/` are never committed.
+- **`vrchat_session_bot.py` (older):** the session tracker described below.
+
 # VRChat Roleplay Session Tracker Bot
 
 A Discord bot to track VRChat roleplay sessions with attendance, rewards, and session management.
